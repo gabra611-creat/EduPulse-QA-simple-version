@@ -1,0 +1,47 @@
+# EduPulse QA — settings
+# To use real anonymized data: put students / enrollments / surveys / documents CSV files
+# (same columns as data/synthetic) in data/real and change data_dir. No code change.
+
+data_dir: data/synthetic          # student records, surveys, documents
+bylaw_dir: data/bylaw             # courses, study plan per major, prerequisites
+
+next_term: SECOND                 # the registration the advisor plans: FIRST, SECOND or SUMMER
+                                  # (its year = the latest year in the data)
+default_target_grade: B           # starting target grade in the advisor (editable in the app)
+
+# ─── Bylaw rules (Faculty of Computers & Information, Assiut University, 2011) ───
+grade_scale:                      # Art. 14: minimum mark -> letter, points
+  - [90, A, 4.0]
+  - [85, A-, 3.7]
+  - [80, B+, 3.3]
+  - [75, B, 3.0]
+  - [70, B-, 2.7]
+  - [65, C+, 2.3]
+  - [60, C, 2.0]
+  - [55, C-, 1.7]
+  - [50, D+, 1.3]
+  - [45, D, 1.0]
+  - [0, F, 0.0]
+min_hours: 12                     # Art. 8: minimum load per term
+max_hours: 18                     # Art. 8: maximum load per term
+probation_max_hours: 12           # Art. 17: maximum load on academic probation
+summer_max_hours: 9               # summer term: up to 9 hours (no minimum), only for a student who is
+                                  # behind (failed course, or passed < 18 h x regular terms);
+                                  # assumption: every course of the plan can be offered in summer
+major_from_year: 3                # years 1-2 (the first 4 terms) are general; the major starts in year 3
+                                  # (never a mandatory course of a later year; an elective at most 1 year early)
+probation_cgpa: 2.0               # Art. 17: CGPA below this = probation
+conditional_letters: [C-, D+, D]  # Art. 15: may be retaken to improve the CGPA ...
+max_improvement_retakes: 4        # ... at most 4 courses, only while CGPA < 2.0
+elective_hours:                   # Art. 22: elective hours required per category
+  HUM: 8
+  BASIC_SCI: 6
+  CORE: 6
+  SPEC: 24
+
+synthetic:                        # only used by src/generate_data.py
+  seed: 42
+  students: 1200
+  first_intake: 2019
+  last_intake: 2026
+  summer_share: 0.6              # share of students allowed a summer who take it
